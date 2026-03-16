@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Keep</title>
+    <link
+      rel="shortcut icon"
+      href="resources/icons8-google-keep-new-96.png"
+      type="image/x-icon"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+        <span class="material-icons-round">menu</span>
+      </button>
+      <a class="topbar-brand" href="#">
+        <img src="resources/keep_logo.png" alt="google keep logo" />
+        <span>Keep</span>
+      </a>
+      <div class="topbar-search">
+        <span class="material-icons-round search-icon">search</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search"
+          autocomplete="off"
+        />
+      </div>
+      <div class="topbar-actions">
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridBtn" title="Grid view">
+            <span class="material-icons-round" style="font-size: 18px"
+              >grid_view</span
+            >
+          </button>
+          <button class="view-btn" id="listBtn" title="List view">
+            <span class="material-icons-round" style="font-size: 18px"
+              >view_agenda</span
+            >
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+      <nav class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <button class="nav-item active" data-filter="all" id="navAll">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"
+              ></path>
+            </svg>
+            Notes
+            <span class="count" id="countAll">0</span>
+          </button>
+          <button class="nav-item" data-filter="trash" id="navTrash">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M18 17v-6c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v6H4v2h16v-2h-2zm-2 0H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zm-4 5c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"
+              ></path>
+            </svg>
+            Reminders
+          </button>
+          <button class="nav-item" data-filter="trash" id="navTrash">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M20.41 4.94l-1.35-1.35c-.78-.78-2.05-.78-2.83 0L13.4 6.41 3 16.82V21h4.18l10.46-10.46 2.77-2.77c.79-.78.79-2.05 0-2.83zm-14 14.12L5 19v-1.36l9.82-9.82 1.41 1.41-9.82 9.83z"
+              ></path>
+            </svg>
+            Edit labels
+          </button>
+          <button class="nav-item" data-filter="archived" id="navArchived">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM6.24 5h11.52l.83 1H5.42l.82-1zM5 19V8h14v11H5zm11-5.5l-4 4-4-4 1.41-1.41L11 13.67V10h2v3.67l1.59-1.59L16 13.5z"
+              ></path>
+            </svg>
+            Archive
+            <span class="count" id="countArchived">0</span>
+          </button>
+          <button class="nav-item" data-filter="pinned" id="navPinned">
+            <span class="material-icons-round">push_pin</span> Pinned
+            <span class="count" id="countPinned">0</span>
+          </button>
+
+          <button class="nav-item" data-filter="trash" id="navTrash">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M15 4V3H9v1H4v2h1v13c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V6h1V4h-5zm2 15H7V6h10v13z"
+              ></path>
+              <path d="M9 8h2v9H9zm4 0h2v9h-2z"></path>
+            </svg>
+
+            Bin
+            <span class="count" id="countTrash">0</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section" style="margin-top: 16px">
+          <div class="sidebar-label">Filter by color</div>
+          <div class="color-filters" id="colorFilters">
+            <div
+              class="color-dot"
+              data-color=""
+              style="background: #e8e0d5; border: 2px solid #ccc"
+              title="All colors"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="yellow"
+              style="background: #fff9db"
+              title="Yellow"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="green"
+              style="background: #e6f4ea"
+              title="Green"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="blue"
+              style="background: #e3f0ff"
+              title="Blue"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="pink"
+              style="background: #fce4ec"
+              title="Pink"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="purple"
+              style="background: #f3e5f5"
+              title="Purple"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="orange"
+              style="background: #fff0e6"
+              title="Orange"
+            ></div>
+            <div
+              class="color-dot"
+              data-color="teal"
+              style="background: #e0f7fa"
+              title="Teal"
+            ></div>
+          </div>
+        </div>
+
+        <div class="sidebar-section" style="margin-top: 16px; padding: 0 12px">
+          <button
+            class="nav-item danger"
+            id="emptyTrashBtn"
+            style="color: #e63946; display: none"
+          >
+            <span class="material-icons-round">delete_forever</span> Empty Trash
+          </button>
+        </div>
+      </nav>
+
+      <!-- MAIN -->
+      <main class="main" id="main">
+        <!-- COMPOSE -->
+        <div class="compose-card" id="composeCard">
+          <div class="compose-collapsed" id="composeCollapsed">
+            <span class="placeholder">Take a note…</span>
+            <div class="compose-btns">
+              <button class="icon-btn" title="New note" id="newNoteBtn">
+                <span class="material-icons-round">edit</span>
+              </button>
+            </div>
+          </div>
+          <div class="compose-expanded" id="composeExpanded">
+            <input
+              class="compose-title"
+              id="composeTitle"
+              type="text"
+              placeholder="Title"
+            />
+            <textarea
+              class="compose-body"
+              id="composeBody"
+              placeholder="Take a note…"
+            ></textarea>
+            <div class="compose-footer">
+              <div class="color-pick" id="composePicker"></div>
+              <button class="btn-close-compose" id="closeCompose">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTES CONTAINER -->
+        <div id="notesContainer"></div>
+      </main>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modal">
+        <input
+          class="modal-title-input"
+          id="modalTitle"
+          type="text"
+          placeholder="Title"
+        />
+        <textarea
+          class="modal-body-input"
+          id="modalBody"
+          placeholder="Note content…"
+        ></textarea>
+        <div class="modal-footer">
+          <div class="modal-color-pick" id="modalPicker"></div>
+          <button class="modal-btn" id="modalCancel">Cancel</button>
+          <button class="modal-btn primary" id="modalSave">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
